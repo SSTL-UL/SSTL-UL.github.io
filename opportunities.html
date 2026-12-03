@@ -128,6 +128,68 @@
     .benefits-list li {
       margin-bottom: 8px;
     }
+
+    /* Small "Open" / "Closed" / level labels shown at the top of a card */
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-open {
+      background: rgba(25, 135, 84, 0.12);
+      color: #157347;
+      border: 1px solid rgba(25, 135, 84, 0.25);
+    }
+
+    .status-closed {
+      background: rgba(108, 117, 125, 0.12);
+      color: #495057;
+      border: 1px solid rgba(108, 117, 125, 0.25);
+    }
+
+    .status-level {
+      background: rgba(13, 110, 253, 0.10);
+      color: #0d6efd;
+      border: 1px solid rgba(13, 110, 253, 0.20);
+    }
+
+    .ivado-logo-box {
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f7fb;
+      padding: 30px;
+    }
+
+    .ivado-logo-box img {
+      max-height: 120px;
+      max-width: 80%;
+      object-fit: contain;
+    }
+
+    /* Previously opened (closed) positions look slightly muted */
+    .project-card.is-closed {
+      background: #fafbfc;
+    }
+
+    .project-card.is-closed h6 {
+      color: #495057;
+    }
   </style>
 </head>
 <script src="assets/js/languages.js"></script>
@@ -199,56 +261,107 @@
       </div>
     </section>
 
-    <!-- ===================== SECTION 1: OPEN POSITIONS (POSTDOC) ===================== -->
-<section id="open-positions" class="py-5">
-  <div class="container" data-aos="fade-up">
+    <!-- =====================================================================
+         SECTION 1: POSTDOCTORAL OPPORTUNITIES (OPEN)
+         Each postdoc opportunity is one card (<div class="col-lg-6">...</div>).
+         To add one: copy a whole card block and change the text and links.
+         To close one: move its card to the "Previously Opened Positions" section.
+         ===================================================================== -->
+    <section id="open-positions" class="py-5">
+      <div class="container" data-aos="fade-up">
 
-    <div class="section-title">
-      <h2>Open Positions</h2>
-      <h3>Postdoctoral opportunities currently open.</h3>
-    </div>
+        <div class="section-title">
+          <h2>Open Positions</h2>
+          <h3>Postdoctoral opportunities currently open.</h3>
+        </div>
 
-    <div class="row g-4">
-      <div class="col-12">
-        <div class="card project-card">
+        <div class="row g-4">
 
-          <!-- ✅ PDF preview (scrollable) -->
-          <iframe
-            class="pdf-preview"
-            style="height: 320px;"
-            src="assets/opportunities_pdf/postodc_recrutement_english_and_frensh.pdf"
-            title="Postdoc recruitment PDF preview">
-          </iframe>
+          <!-- Postdoc card 1: SSTL postdoctoral recruitment (PDF) -->
+          <div class="col-lg-6">
+            <div class="card project-card">
 
-          <div class="card-body">
-            <h4 class="mb-2">Postdoctoral Recruitment</h4>
-            <p class="mb-3">
-              Official recruitment notice for postdoctoral positions (requirements, responsibilities, benefits, and application process).
-            </p>
+              <!-- PDF preview (scrollable) -->
+              <iframe
+                class="pdf-preview"
+                style="height: 320px;"
+                src="assets/opportunities_pdf/postodc_recrutement_english_and_frensh.pdf"
+                title="Postdoc recruitment PDF preview">
+              </iframe>
 
-            <div class="card-actions">
-              <a class="btn btn-primary btn-sm btn-cta"
-                 href="assets/opportunities_pdf/postodc_recrutement_english_and_frensh.pdf"
-                 target="_blank" rel="noopener">
-                <i class="bi bi-file-earmark-pdf"></i> Open PDF
-              </a>
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-open"><i class="bi bi-unlock"></i> Open</span>
+                  <span class="status-badge status-level">Postdoc</span>
+                </div>
+                <h4 class="mb-2">Postdoctoral Recruitment</h4>
+                <p class="mb-3">
+                  Official recruitment notice for postdoctoral positions (requirements, responsibilities, benefits, and application process).
+                </p>
 
-              <a class="btn btn-outline-primary btn-sm btn-cta"
-                 href="mailto:transport@gmc.ulaval.ca?subject=Prospective%20Postdoc%20Candidate&body=Hello%2C%0D%0A%0D%0AI%20am%20interested%20in%20the%20postdoctoral%20opportunity%20and%20would%20like%20to%20apply.%0D%0A%0D%0ARegards%2C">
-                <i class="bi bi-envelope"></i> Apply
-              </a>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm btn-cta"
+                     href="assets/opportunities_pdf/postodc_recrutement_english_and_frensh.pdf"
+                     target="_blank" rel="noopener">
+                    <i class="bi bi-file-earmark-pdf"></i> Open PDF
+                  </a>
+
+                  <a class="btn btn-outline-primary btn-sm btn-cta"
+                     href="mailto:transport@gmc.ulaval.ca?subject=Prospective%20Postdoc%20Candidate&body=Hello%2C%0D%0A%0D%0AI%20am%20interested%20in%20the%20postdoctoral%20opportunity%20and%20would%20like%20to%20apply.%0D%0A%0D%0ARegards%2C">
+                    <i class="bi bi-envelope"></i> Apply
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Postdoc card 2: IVADO Postdoctoral Research Funding 2027 -->
+          <div class="col-lg-6">
+            <div class="card project-card">
+
+              <div class="ivado-logo-box">
+                <img src="assets/img/clients-collab/ivado.png" alt="IVADO logo">
+              </div>
+
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-open"><i class="bi bi-unlock"></i> Open</span>
+                  <span class="status-badge status-level">Postdoc</span>
+                </div>
+                <h4 class="mb-2">IVADO Postdoctoral Research Funding 2027</h4>
+                <p class="mb-3">
+                  Postdoctoral positions are open through IVADO funding.
+                </p>
+
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm btn-cta"
+                     href="https://ivado.ca/en/scholarships-and-grants/financement-de-recherche-postdoctorale-ivado-2027/"
+                     target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Program Details
+                  </a>
+
+                  <a class="btn btn-outline-primary btn-sm btn-cta"
+                     href="mailto:transport@gmc.ulaval.ca?subject=IVADO%20Postdoc%202027%20-%20Prospective%20Candidate&body=Hello%2C%0D%0A%0D%0AI%20am%20interested%20in%20applying%20to%20the%20IVADO%20Postdoctoral%20Research%20Funding%202027%20with%20SSTL.%0D%0A%0D%0ARegards%2C">
+                    <i class="bi bi-envelope"></i> Contact Us
+                  </a>
+                </div>
+              </div>
+
             </div>
           </div>
 
         </div>
+
       </div>
-    </div>
-
-  </div>
-</section>
+    </section>
 
 
-    <!-- ===================== SECTION 2: REGULAR POSITIONS ===================== -->
+    <!-- =====================================================================
+         SECTION 2: REGULAR POSITIONS (OPEN) — PhD and M.Sc.
+         Only positions that are CURRENTLY OPEN go here.
+         When a position closes, move its card to SECTION 3 below.
+         ===================================================================== -->
     <section id="regular-positions" class="section-bg py-5">
       <div class="container" data-aos="fade-up">
 
@@ -257,13 +370,16 @@
           <h4>Fully funded PhD positions and thesis-based M.Sc. projects with scholarships. <strong>For details, see the cards below. </strong></h4>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 justify-content-center">
 
-          <!-- Project 1 -->
+          <!-- Open position: Carrots and sticks -->
           <div class="col-lg-4 col-md-6">
             <div class="card project-card">
-            <!--  <img class="project-thumb" src="images/projects_images/projet-6.png" alt="Project 441306">   -->
               <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-open"><i class="bi bi-unlock"></i> Open</span>
+                  <span class="status-badge status-level">PhD</span>
+                </div>
                 <h6 class="mb-2">Carrots and sticks: assessing intervention effectiveness for sustainable mobility systems to reduce GHG emissions</h6>
 
                 <div class="card-actions">
@@ -281,109 +397,29 @@
             </div>
           </div>
 
-          <!-- Project 2 -->
+          <!-- Open position: FORAC M.Sc. project (fibre supply network / decarbonization) -->
           <div class="col-lg-4 col-md-6">
             <div class="card project-card">
-          <!--    <img class="project-thumb" src="images/projects_images/projet-2.2.png" alt="Project 441311"> -->
               <div class="card-body">
-                <h6 class="mb-2">Application of gamification to incentivize sustainable urban mobility</h6>
-
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm btn-cta"
-                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441311"
-                    target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Project Page
-                  </a>
-                  <a class="btn btn-outline-primary btn-sm btn-cta"
-                    href="mailto:transport@gmc.ulaval.ca">
-                    <i class="bi bi-envelope"></i> Apply
-                  </a>
+                <div class="status-row">
+                  <span class="status-badge status-open"><i class="bi bi-unlock"></i> Open</span>
+                  <span class="status-badge status-level">M.Sc.</span>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="col-lg-4 col-md-6">
-            <div class="card project-card">
-         <!--     <img class="project-thumb" src="images/projects_images/projet-3.2.png" alt="Project 441313"> -->
-              <div class="card-body">
-                <h6 class="mb-2">Simulate travel demand under carrots and sticks measures</h6>
+                <h6 class="mb-2">FORAC Master's Research Project (M.Sc.): Reengineering the Fibre Supply Network to Support Decarbonization</h6>
 
                 <div class="card-actions">
                   <a class="btn btn-primary btn-sm btn-cta"
-                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441313"
+                    href="https://www.cirrelt.ca/cirrelt/images/file/2026/AD_7_M_Sc_Reengineering_Fibre_Supply_Network_to_Support_Decarbonization_Wang.pdf"
                     target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                    <i class="bi bi-file-earmark-pdf"></i> Description (EN)
                   </a>
                   <a class="btn btn-outline-primary btn-sm btn-cta"
-                    href="mailto:transport@gmc.ulaval.ca">
-                    <i class="bi bi-envelope"></i> Apply
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="col-lg-4 col-md-6">
-            <div class="card project-card">
-         <!--     <img class="project-thumb" src="images/projects_images/projet-4.2.png" alt="Project 441316"> -->
-              <div class="card-body">
-                <h6 class="mb-2">Measuring life cycle GHG emissions and economic values</h6>
-
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm btn-cta"
-                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441316"
+                    href="https://www.cirrelt.ca/cirrelt/images/file/2026/AD_7_M_Sc_Reingenierie_du_reseau_d_approvisionnement_en_fibre_dans_une_optique_de_decarbonation_Wang.pdf"
                     target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                    <i class="bi bi-file-earmark-pdf"></i> Description (FR)
                   </a>
                   <a class="btn btn-outline-primary btn-sm btn-cta"
-                    href="mailto:transport@gmc.ulaval.ca">
-                    <i class="bi bi-envelope"></i> Apply
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5 -->
-          <div class="col-lg-4 col-md-6">
-            <div class="card project-card">
-      <!--        <img class="project-thumb" src="images/projects_images/project-4.png" alt="Project 441293"> -->
-              <div class="card-body">
-                <h6 class="mb-2">Integrated Multimodal Travel Behavior Analysis under MaaS</h6>
-
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm btn-cta"
-                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441293"
-                    target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Project Page
-                  </a>
-                  <a class="btn btn-outline-primary btn-sm btn-cta"
-                    href="mailto:transport@gmc.ulaval.ca">
-                    <i class="bi bi-envelope"></i> Apply
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6 -->
-          <div class="col-lg-4 col-md-6">
-            <div class="card project-card">
-      <!--        <img class="project-thumb" src="images/projects_images/projet-7.png" alt="Project 441299">   -->
-              <div class="card-body">
-                <h6 class="mb-2">PASA-GES: Exploration of the potential of alternatives to single occupancy vehicles to reduce GHG emissions</h6>
-
-                <div class="card-actions">
-                  <a class="btn btn-primary btn-sm btn-cta"
-                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441299"
-                    target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right"></i> Project Page
-                  </a>
-                  <a class="btn btn-outline-primary btn-sm btn-cta"
-                    href="mailto:transport@gmc.ulaval.ca">
+                    href="mailto:transport@gmc.ulaval.ca?subject=FORAC%20M.Sc.%20Project%20-%20Fibre%20Supply%20Network%20Decarbonization">
                     <i class="bi bi-envelope"></i> Apply
                   </a>
                 </div>
@@ -393,7 +429,126 @@
 
         </div>
 
-       
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 3: PREVIOUSLY OPENED POSITIONS (ALL CLOSED)
+         Positions that were open in the past but are now filled/closed.
+         They stay visible for information, without an "Apply" button.
+         ===================================================================== -->
+    <section id="previous-positions" class="py-5">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Previously Opened Positions</h2>
+          <h4>These positions have been filled and are <strong>now closed</strong>. They are listed for information only.</h4>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Closed: Gamification -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card is-closed">
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-closed"><i class="bi bi-lock"></i> Closed</span>
+                </div>
+                <h6 class="mb-2">Application of gamification to incentivize sustainable urban mobility</h6>
+
+                <div class="card-actions">
+                  <a class="btn btn-outline-secondary btn-sm btn-cta"
+                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441311"
+                    target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed: Simulate travel demand -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card is-closed">
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-closed"><i class="bi bi-lock"></i> Closed</span>
+                </div>
+                <h6 class="mb-2">Simulate travel demand under carrots and sticks measures</h6>
+
+                <div class="card-actions">
+                  <a class="btn btn-outline-secondary btn-sm btn-cta"
+                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441313"
+                    target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed: Life cycle GHG -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card is-closed">
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-closed"><i class="bi bi-lock"></i> Closed</span>
+                </div>
+                <h6 class="mb-2">Measuring life cycle GHG emissions and economic values</h6>
+
+                <div class="card-actions">
+                  <a class="btn btn-outline-secondary btn-sm btn-cta"
+                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441316"
+                    target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed: MaaS -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card is-closed">
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-closed"><i class="bi bi-lock"></i> Closed</span>
+                </div>
+                <h6 class="mb-2">Integrated Multimodal Travel Behavior Analysis under MaaS</h6>
+
+                <div class="card-actions">
+                  <a class="btn btn-outline-secondary btn-sm btn-cta"
+                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441293"
+                    target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed: PASA-GES -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card is-closed">
+              <div class="card-body">
+                <div class="status-row">
+                  <span class="status-badge status-closed"><i class="bi bi-lock"></i> Closed</span>
+                </div>
+                <h6 class="mb-2">PASA-GES: Exploration of the potential of alternatives to single occupancy vehicles to reduce GHG emissions</h6>
+
+                <div class="card-actions">
+                  <a class="btn btn-outline-secondary btn-sm btn-cta"
+                    href="https://www.projets-recherche.ulaval.ca/en/project?id=441299"
+                    target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i> Project Page
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
 
       </div>
     </section>
